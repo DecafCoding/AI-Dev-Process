@@ -183,7 +183,16 @@ The path is fixed because `dev-architecture`, `dev-create-prd`, `dev-setup` and 
 
 **Format.** Emit a standalone HTML document. Use the same scaffold as `dev-initial-interview` and `dev-create-prd`. That means a doctype, a `<head>` with an embedded `<style>` block, one `<h2>` per section, `<h3>` for subsections, real `<table>` markup, and `<ul class="checklist">` for the scope lists. Mark scope items with `data-checked="true"` for in scope and `data-checked="false"` for out of scope. The later skills read those marks.
 
-**Design source note.** Put one note directly under the title. It names `docs/gdd.html` and the GDD version this plan was written against. It says that the GDD owns the mechanics and that a reader must read both files. The plan links to GDD sections, such as `gdd.html#mechanics`. It does not copy them, because a copy goes stale when the GDD changes.
+**Layout.** Use the same top-menu layout as `docs/gdd.html`. One section shows at a time. This keeps every section in the file, so the later skills still read all of it.
+
+- **Header.** `<header class="top">` holds the `<h1>` title and one line with "Build plan", the date and the working-title note.
+- **Top menu.** A sticky `<nav>` under the header. One link per section, in section order, with `href="#<id>"`. Use short tab names: Game, Core loop, Scope, Assets, Data, Interfaces, Constraints, Failure, Non-functional, Milestones, Done, Risks, Changes. The menu scrolls sideways on a narrow screen.
+- **Sections.** Wrap each `<h2>` and its content in `<section id="<id>">`. The id is the heading in lower case with dashes, such as `content-and-assets`. Start each section with `<div class="label">NN / 13</div>`. Keep the `<h2>` text as the exact section name. End each section with `<button class="print" type="button">Print this section</button>`.
+- **Script.** A small inline script shows the section named in the URL hash, or the first one. It highlights the active link and listens for `hashchange`. The print button adds a `print-one` class to `<body>`, calls `window.print()`, and removes the class after printing.
+- **Print.** A `@media print` block hides the nav and the print buttons, shows every section, and puts a page break before each section. With `print-one` on `<body>`, only the active section prints.
+- **Style.** Copy the colour variables, the light and dark mode rules, and the nav, label and table styles from `docs/gdd.html`, so the two files look like a set. No external files.
+
+**Design source note.** Put one note at the top of the first section, under its `<h2>`. It names `docs/gdd.html` and the GDD version this plan was written against. It says that the GDD owns the mechanics and that a reader must read both files. The plan links to GDD sections, such as `gdd.html#mechanics`. It does not copy them, because a copy goes stale when the GDD changes.
 
 **Sections, in order.** Keep these heading names exact. The later skills find sections by these names.
 

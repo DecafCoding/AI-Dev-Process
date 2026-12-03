@@ -143,6 +143,15 @@ The path is fixed on purpose. Downstream skills look for `docs/mvp-plan.html` by
 
 **Format.** Emit a standalone HTML document. Use the same scaffold and element conventions as `dev-create-prd`. That means a doctype, a `<head>` with the embedded `<style>` block, one `<h2>` per section, `<h3>` for subsections, real `<table>` markup, `<pre><code>` for examples, and `<ul class="checklist">` for the scope lists. Mark scope items with `data-checked="true"` for in scope and `data-checked="false"` for out of scope. This consistency lets the PRD, the phase docs and this plan be read by the same tooling.
 
+**Layout.** Use a top-menu layout. One section shows at a time. Every section stays in the file, so the later skills still read all of it.
+
+- **Header.** `<header class="top">` holds the `<h1>` title and one line with "MVP plan" and the date.
+- **Top menu.** A sticky `<nav>` under the header. One link per section, in section order, with `href="#<id>"`. Use short tab names: Problem, Core loop, Scope, Data, Interfaces, Architecture, Failure, Non-functional, Milestones, Done, Risks, Changes. The menu scrolls sideways on a narrow screen. The active link has the accent background.
+- **Sections.** Wrap each `<h2>` and its content in `<section id="<id>">`. The id is the heading in lower case with dashes, such as `state-and-failure`. Start each section with `<div class="label">NN / 12</div>`. Keep the `<h2>` text as the exact section name. End each section with `<button class="print" type="button">Print this section</button>`.
+- **Script.** A small inline script shows the section named in the URL hash, or the first one. It highlights the active link and listens for `hashchange`. The print button adds a `print-one` class to `<body>`, calls `window.print()`, and removes the class after printing.
+- **Print.** A `@media print` block hides the nav and the print buttons, shows every section, and puts a page break before each section. With `print-one` on `<body>`, only the active section prints.
+- **Style.** Clean and minimal, with a max width near 1000px. Light and dark mode through `prefers-color-scheme`. No external files.
+
 **Sections, in order:**
 
 1. Problem and users
