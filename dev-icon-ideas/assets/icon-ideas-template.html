@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MochaBoard Icon Ideas</title>
+<style>
+/* Layout: one review sheet. A control bar, then one card per idea. Each card shows the icon big, in the
+   app title bar, in the Windows taskbar, and at every size Windows uses. Fonts are local only, no CDN. */
+:root {
+  --bg: #f3f3f4; --panel: #ffffff; --ink: #1d1f20; --muted: #5f6672; --line: #d9dbdf; --accent: #5980a6;
+  --font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-head: "Barlow Condensed", "Barlow", "Segoe UI", system-ui, sans-serif;
+  /* Icon colours. The swatches change these three. tile = background, mark = main shape, pop = second colour. */
+  --tile: #6b4226; --mark: #fff4e6; --pop: #e0a458;
+  color-scheme: light;
+  box-sizing: border-box;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181a; --panel: #232629; --ink: #e8e9ea; --muted: #a0a6ad; --line: #363a3f; --accent: #7aa3cc;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181a; --panel: #232629; --ink: #e8e9ea; --muted: #a0a6ad; --line: #363a3f; --accent: #7aa3cc;
+  color-scheme: dark;
+}
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 28px; }
+h1 { font-family: var(--font-head); font-weight: 600; font-size: 40px; line-height: 1; margin: 0; text-wrap: balance; letter-spacing: 0.01em; }
+.lede { color: var(--muted); max-width: 62ch; margin: 8px 0 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.controls .label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch { font: inherit; font-size: 14px; display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; cursor: pointer; }
+.swatch i { width: 20px; height: 20px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.15); }
+.swatch:focus-visible, .swatch[aria-pressed="true"] { border-color: var(--accent); outline: 1px solid var(--accent); }
+
+#cards { display: grid; gap: 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 18px; }
+.card.pick { border-color: var(--accent); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+.card h2 { font-family: var(--font-head); font-weight: 600; font-size: 26px; margin: 0; }
+.card .tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.card p { margin: 0; color: var(--muted); max-width: 70ch; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: start; }
+.hero { display: flex; align-items: center; justify-content: center; padding: 20px; border-radius: 8px; background: var(--bg); min-height: 160px; }
+.hero svg { width: 128px; height: 128px; }
+.stack { display: grid; gap: 10px; }
+
+/* Title bar mock: 32 px tall, 16 px icon, app name. Fixed colours on purpose, same in both page themes. */
+.titlebar { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 6px; font-family: var(--font-head); font-weight: 500; font-size: 14px; letter-spacing: 0.02em; }
+.titlebar.light { background: #e4e4e6; color: #1d1f20; }
+.titlebar.dark { background: #232629; color: #e8e9ea; }
+.titlebar .win { margin-left: auto; display: flex; gap: 14px; opacity: 0.6; font-family: var(--font-body); font-size: 12px; }
+
+/* Taskbar mock: dark strip with 24 px icons. */
+.taskbar { display: flex; align-items: center; justify-content: center; gap: 14px; height: 48px; border-radius: 6px; background: #202020; }
+.taskbar .ghost { width: 24px; height: 24px; border-radius: 4px; background: #3a3a3a; }
+.taskbar .active { position: relative; padding: 6px; border-radius: 4px; background: rgba(255,255,255,0.08); }
+.taskbar .active::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 16px; height: 3px; margin-left: -8px; border-radius: 2px; background: #9dbcd8; }
+
+/* Size ladder on both grounds. */
+.sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ground { display: flex; align-items: flex-end; gap: 14px; padding: 12px 14px; border-radius: 6px; }
+.ground.light { background: #ffffff; border: 1px solid #d9dbdf; }
+.ground.dark { background: #1d1f20; }
+.ground figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.ground figcaption { font-size: 11px; color: #8a9099; font-variant-numeric: tabular-nums; }
+
+svg { display: block; }
+/* Icon paint classes. f = fill, s = stroke; t = tile, m = mark, p = pop. */
+.ft { fill: var(--tile); } .fm { fill: var(--mark); } .fp { fill: var(--pop); }
+.st, .sm, .sp { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.st { stroke: var(--tile); } .sm { stroke: var(--mark); } .sp { stroke: var(--pop); }
+@media (max-width: 560px) { .sizes { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 1 Card Mug: a note card that is also a mug -->
+    <symbol id="i1" viewBox="0 0 64 64">
+      <rect class="ft" width="64" height="64" rx="14"/>
+      <g transform="translate(1 0)">
+        <path class="sp" d="M21 15c-3-3 3-5 0-8M32 15c-3-3 3-5 0-8" stroke-width="3.5"/>
+        <path class="sm" d="M41 28h4a7 7 0 0 1 0 14h-4" stroke-width="5"/>
+        <rect class="fm" x="11" y="20" width="31" height="32" rx="4"/>
+        <rect class="fp" x="17" y="26" width="19" height="4.5" rx="2.25"/>
+        <rect class="ft" x="17" y="33.75" width="12" height="4.5" rx="2.25" opacity=".35"/>
+        <rect class="ft" x="17" y="41.5" width="16" height="4.5" rx="2.25" opacity=".35"/>
+      </g>
+    </symbol>
+    <!-- 2 Mocha Cup: side view with steam -->
+    <symbol id="i2" viewBox="0 0 64 64">
+      <rect class="ft" width="64" height="64" rx="14"/>
+      <path class="sp" d="M21 20c-3-3 3-6 0-10M33 20c-3-3 3-6 0-10" stroke-width="3.5"/>
+      <path class="sm" d="M42 30h3a6 6 0 0 1 0 12h-4" stroke-width="5"/>
+      <path class="fm" d="M12 25h30v9a15 15 0 0 1-30 0z"/>
+      <rect class="fm" x="14" y="52" width="26" height="3.5" rx="1.75"/>
+    </symbol>
+    <!-- 3 Cup From Above: the old square mark sits in the coffee as foam -->
+    <symbol id="i3" viewBox="0 0 64 64">
+      <rect class="ft" width="64" height="64" rx="14"/>
+      <path class="sm" d="M46 32h9" stroke-width="8"/>
+      <circle class="fm" cx="29" cy="32" r="20"/>
+      <circle class="fp" cx="29" cy="32" r="14.5"/>
+      <rect class="fm" x="23" y="26" width="12" height="12" rx="2.5"/>
+    </symbol>
+    <!-- 4 Coffee Bean -->
+    <symbol id="i4" viewBox="0 0 64 64">
+      <rect class="ft" width="64" height="64" rx="14"/>
+      <g transform="rotate(35 32 32)">
+        <ellipse class="fm" cx="32" cy="32" rx="15" ry="22"/>
+        <path class="st" d="M32 10C23 22 41 42 32 54" stroke-width="4.5"/>
+      </g>
+    </symbol>
+    <!-- 5 Two Beans -->
+    <symbol id="i5" viewBox="0 0 64 64">
+      <rect class="ft" width="64" height="64" rx="14"/>
+      <g transform="rotate(-35 23 37)">
+        <ellipse class="fm" cx="23" cy="37" rx="11" ry="16"/>
+        <path class="st" d="M23 21C17 30 29 44 23 53" stroke-width="3.5"/>
+      </g>
+      <g transform="rotate(30 43 27)">
+        <ellipse class="fp" cx="43" cy="27" rx="10" ry="14.5"/>
+        <path class="st" d="M43 12.5C37.5 21 48.5 33 43 41.5" stroke-width="3.5"/>
+      </g>
+    </symbol>
+    <!-- 6 Cocoa Pod -->
+    <symbol id="i6" viewBox="0 0 64 64">
+      <rect class="ft" width="64" height="64" rx="14"/>
+      <g transform="rotate(35 32 32)">
+        <path class="fp" d="M32 6C49 16 49 48 32 58C15 48 15 16 32 6z"/>
+        <path class="st" d="M32 9C39 20 39 44 32 55M32 9C25 20 25 44 32 55" stroke-width="3"/>
+      </g>
+    </symbol>
+    <!-- 7 Mocha Squares: a chocolate bar that is also a board of cards -->
+    <symbol id="i7" viewBox="0 0 64 64">
+      <rect class="ft" width="64" height="64" rx="14"/>
+      <rect class="fm" x="12" y="12" width="18" height="18" rx="3.5"/>
+      <rect class="fp" x="34" y="12" width="18" height="18" rx="3.5"/>
+      <rect class="fm" x="12" y="34" width="18" height="18" rx="3.5"/>
+      <rect class="fm" x="34" y="34" width="18" height="18" rx="3.5"/>
+    </symbol>
+    <!-- 8 Coffee Ring: the mark a cup leaves on paper -->
+    <symbol id="i8" viewBox="0 0 64 64">
+      <rect class="ft" width="64" height="64" rx="14"/>
+      <circle class="sm" cx="31" cy="33" r="17" stroke-width="6.5" stroke-dasharray="88 18.8" transform="rotate(-25 31 33)"/>
+      <circle class="fp" cx="51" cy="14" r="4"/>
+    </symbol>
+    <!-- 9 Mocha M -->
+    <symbol id="i9" viewBox="0 0 64 64">
+      <rect class="ft" width="64" height="64" rx="14"/>
+      <path class="sm" d="M15 43V16l17 18 17-18v27" stroke-width="8"/>
+      <g transform="rotate(35 32 51)">
+        <ellipse class="fp" cx="32" cy="51" rx="5" ry="7"/>
+        <path class="st" d="M32 44C29.500 48 34.500 54 32 58" stroke-width="1.8"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div>
+    <h1>MochaBoard Icon Ideas</h1>
+    <p class="lede">Nine simple marks. Each one is shown big, in the app title bar, in the Windows taskbar, and at the sizes Windows uses: 16, 24, 32 and 48 px. Change the colours with the buttons.</p>
+  </div>
+
+  <div class="controls">
+    <span class="label">Colours</span>
+    <div class="swatches" id="swatches"></div>
+  </div>
+
+  <div id="cards"></div>
+</div>
+
+<script>
+// Colour presets. tile = background, mark = main shape, pop = second colour.
+const PRESETS = [
+  { name: 'Mocha',      tile: '#6b4226', mark: '#fff4e6', pop: '#e0a458' },
+  { name: 'Dark Roast', tile: '#2a1d17', mark: '#f3e3cf', pop: '#d98a3d' },
+  { name: 'Latte',      tile: '#f3e3cf', mark: '#5a3620', pop: '#c9772e' },
+  { name: 'App Blue',   tile: '#5980a6', mark: '#ffffff', pop: '#d98a3d' },
+];
+
+const ICONS = [
+  { id: 'i1', name: 'Card Mug', tag: 'My Pick', pick: true,
+    note: 'A note card with a handle and steam. It is a mug and a card in one shape. It is the only idea that says both "mocha" and "board". At 16 px the text lines blur, but the mug shape stays.' },
+  { id: 'i2', name: 'Mocha Cup', tag: 'Your Idea',
+    note: 'A round cup from the side, with a saucer and steam. Everyone knows it is coffee. Many coffee and café apps use the same shape, so it does not say "notes".' },
+  { id: 'i3', name: 'Cup From Above', tag: 'Keeps The Old Mark',
+    note: 'A cup seen from the top. The square of foam in the coffee is the square from the current app mark. Bold at 16 px. Some people may see a magnifier or a ring, not a cup.' },
+  { id: 'i4', name: 'Coffee Bean', tag: 'Your Idea',
+    note: 'One bean with its curved line. Very simple and very clear at 16 px. It says coffee, but nothing about boards.' },
+  { id: 'i5', name: 'Two Beans', tag: 'Your Idea',
+    note: 'Two beans in two colours. More friendly than one bean. At 16 px the two shapes start to merge.' },
+  { id: 'i6', name: 'Cocoa Pod', tag: 'Your Idea',
+    note: 'A cocoa pod with ridges. It is unusual, so no other app has it. Most people do not know the shape. It can look like a leaf or a football.' },
+  { id: 'i7', name: 'Mocha Squares', tag: 'Says "Board"',
+    note: 'Four squares of a chocolate bar. They are also four cards on a board. One square has a different colour, like a coloured card. Sharp at every size, but many grid apps look like this.' },
+  { id: 'i8', name: 'Coffee Ring', tag: 'Most Unusual',
+    note: 'The ring a cup leaves on paper, with one drop. It says "desk where I think". At 16 px it can look like a loading spinner.' },
+  { id: 'i9', name: 'Mocha M', tag: 'Letter',
+    note: 'A bold M with one small bean under it. It says the name. The bean becomes a dot at 16 px, and that is fine.' },
+];
+
+const use = (id, s) => `<svg width="${s}" height="${s}" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+function sizeLadder(id, ground) {
+  return `<div class="ground ${ground}">${[16, 24, 32, 48].map(s =>
+    `<figure>${use(id, s)}<figcaption>${s}</figcaption></figure>`).join('')}</div>`;
+}
+
+function cardFor(icon) {
+  return `<section class="card${icon.pick ? ' pick' : ''}">
+    <header><h2>${icon.name}</h2><span class="tag">${icon.tag}</span></header>
+    <p>${icon.note}</p>
+    <div class="row">
+      <div class="hero"><svg viewBox="0 0 64 64" role="img" aria-label="${icon.name}"><use href="#${icon.id}"/></svg></div>
+      <div class="stack">
+        <div class="titlebar light">${use(icon.id, 16)}<span>MochaBoard</span><span class="win">—&nbsp;&nbsp;☐&nbsp;&nbsp;✕</span></div>
+        <div class="titlebar dark">${use(icon.id, 16)}<span>MochaBoard</span><span class="win">—&nbsp;&nbsp;☐&nbsp;&nbsp;✕</span></div>
+        <div class="taskbar"><span class="ghost"></span><span class="ghost"></span><span class="active">${use(icon.id, 24)}</span><span class="ghost"></span></div>
+      </div>
+    </div>
+    <div class="sizes">${sizeLadder(icon.id, 'light')}${sizeLadder(icon.id, 'dark')}</div>
+  </section>`;
+}
+
+document.getElementById('cards').innerHTML = ICONS.map(cardFor).join('');
+
+// Colour buttons. Each one sets the three icon colours on the page root.
+const sw = document.getElementById('swatches');
+PRESETS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.className = 'swatch';
+  b.innerHTML = `<i style="background:linear-gradient(135deg, ${p.tile} 0 50%, ${p.pop} 50% 100%)"></i>${p.name}`;
+  b.setAttribute('aria-pressed', String(i === 0));
+  b.addEventListener('click', () => {
+    const root = document.documentElement.style;
+    root.setProperty('--tile', p.tile);
+    root.setProperty('--mark', p.mark);
+    root.setProperty('--pop', p.pop);
+    sw.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', String(s === b)));
+  });
+  sw.appendChild(b);
+});
+
+// A number after # in the address picks a colour set at load, for example icon-ideas.html#2 for the third set.
+// This lets a headless screenshot show each colour set without a click.
+const start = Number(location.hash.slice(1));
+if (start > 0 && sw.children[start]) sw.children[start].click();
+</script>
+
+</body>
+</html>
