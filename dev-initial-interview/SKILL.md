@@ -201,8 +201,8 @@ Report every file written. Report the tally. Report the under-met table stakes. 
 Then name the next steps. Name **all four**, in this order, every time. When no scan exists, add `/dev-competitive-scan` before them, with one sentence saying the plan was written without market evidence. Do not drop the optional ones. Do not collapse the list into a single recommended command. Say the reason for each in one sentence, so the user can decide.
 
 1. **Add Features (optional)** - `/dev-add-feature`. If the user wants a feature this interview did not discuss, run this first. It folds the feature into the plan before the architecture is settled, which is cheaper than amending later.
-2. **Architecture Interview** - `/dev-architecture`. Settles the stack and technical design at `docs/architecture.html`. Required before the PRD.
-3. **Design Mockups (optional, recommended)** - `/dev-ui-update`. Creating mockups and folding them in raises the chance the finished app looks the way the user expects. Without them, the build agents pick the look themselves.
+2. **Design Mockups (optional, recommended)** - `/dev-handoff`, then `/dev-ui-update`. `dev-handoff` builds the design bundle. `dev-ui-update` folds it into `docs/design-system.html`. Run these before the architecture, because `dev-architecture` reads the design system and design decisions constrain the surface and sometimes the stack. Creating mockups and folding them in raises the chance the finished app looks the way the user expects. Without them, the build agents pick the look themselves.
+3. **Architecture Interview** - `/dev-architecture`. Settles the stack and technical design at `docs/architecture.html`. Required before the PRD.
 4. **Setup** - `/dev-create-prd`, then `/dev-claud-md`, then `/dev-create-progress`. Writes `docs/prd.html`, the project `CLAUDE.md`, and `docs/progress.html`. After these the build pipeline can run.
 
 Still no code.
